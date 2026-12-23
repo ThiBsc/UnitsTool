@@ -30,7 +30,7 @@ const MainMenu = ({ currentLanguage, changeLanguage, darkMode, setDarkMode }) =>
   const displayContributors = () => {
       Alert.alert(
         t('thanks-to'),
-        'Poussinou\nMannivu\nsaman749',
+        'Poussinou\nMannivu\nsaman749\nslackerbob',
         [
           { text: "OK" }
         ]
