@@ -1,6 +1,6 @@
 {
   "name": "UnitsTool",
-  "version": "1.0.9",
+  "version": "1.0.17",
   "private": true,
   "scripts": {
     "clean-android": "cd android && rm -R .gradle && cd app && rm -R build",
@@ -11,36 +11,48 @@
     "lint": "eslint ."
   },
   "dependencies": {
-    "@react-native-async-storage/async-storage": "^1.21.0",
-    "@react-navigation/native": "^6.1.9",
-    "@react-navigation/native-stack": "^6.9.17",
-    "@rneui/base": "^4.0.0-rc.7",
-    "@rneui/themed": "^4.0.0-rc.8",
-    "axios": "^1.6.2",
-    "i18next": "^23.7.11",
-    "react": "^18.2.0",
-    "react-i18next": "^13.5.0",
-    "react-native": "^0.73.1",
-    "react-native-popup-menu": "^0.16.1",
-    "react-native-safe-area-context": "^4.8.1",
-    "react-native-screens": "^3.29.0",
-    "react-native-snackbar": "^2.6.2",
-    "react-native-vector-icons": "^10.0.3"
+    "@react-native-async-storage/async-storage": "^2.2.0",
+    "@react-native/new-app-screen": "^0.83.1",
+    "@react-navigation/native": "^7.1.28",
+    "@react-navigation/native-stack": "^7.11.0",
+    "@rneui/base": "^5.0.0",
+    "@rneui/themed": "^5.0.0",
+    "axios": "^1.13.4",
+    "i18next": "^25.8.0",
+    "react": "^19.2.0",
+    "react-i18next": "^16.5.4",
+    "react-native": "^0.83.1",
+    "react-native-draggable-flatlist": "^4.0.3",
+    "react-native-gesture-handler": "^2.30.0",
+    "react-native-popup-menu": "^0.19.0",
+    "react-native-reanimated": "^4.2.1",
+    "react-native-safe-area-context": "^5.6.2",
+    "react-native-screens": "^4.20.0",
+    "react-native-snackbar": "^2.9.0",
+    "react-native-vector-icons": "^10.3.0",
+    "react-native-worklets": "^0.7.2"
   },
   "devDependencies": {
-    "@babel/core": "^7.20.0",
-    "@babel/preset-env": "^7.20.0",
-    "@babel/runtime": "^7.20.0",
-    "@react-native/babel-preset": "^0.73.18",
-    "@react-native/eslint-config": "^0.73.1",
-    "@react-native/metro-config": "^0.73.2",
-    "babel-jest": "^29.6.3",
+    "@babel/core": "^7.25.2",
+    "@babel/preset-env": "^7.25.3",
+    "@babel/runtime": "^7.25.0",
+    "@react-native-community/cli": "20.0.0",
+    "@react-native-community/cli-platform-android": "20.0.0",
+    "@react-native-community/cli-platform-ios": "20.0.0",
+    "@react-native/babel-preset": "0.83.1",
+    "@react-native/eslint-config": "0.83.1",
+    "@react-native/metro-config": "0.83.1",
+    "@react-native/typescript-config": "0.83.1",
+    "@types/jest": "^29.5.13",
+    "@types/react": "^19.2.0",
+    "@types/react-test-renderer": "^19.1.0",
     "eslint": "^8.19.0",
     "jest": "^29.6.3",
     "prettier": "2.8.8",
-    "react-test-renderer": "18.2.0"
+    "react-test-renderer": "19.2.0",
+    "typescript": "^5.8.3"
   },
   "engines": {
-    "node": ">=18"
+    "node": ">=20"
   }
 }

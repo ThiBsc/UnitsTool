@@ -162,6 +162,16 @@
                 "formula": "* 33.814"
             },
             {
+                "name": "US Pint",
+                "symbol": "pt",
+                "formula": "* 2.11338"
+            },
+            {
+                "name": "US Quart",
+                "symbol": "qt",
+                "formula": "* 1.05669"
+            },
+            {
                 "name": "US Gallon",
                 "symbol": "gal",
                 "formula": "/ 3.785"
@@ -259,5 +269,43 @@
         "icon": "coins",
         "reference": "EUR",
         "units": []
+    },
+    {
+        "category": "speed",
+        "title": "Speed",
+        "icon": "tachometer-alt",
+        "reference": "Meter per second",
+        "units": [
+            {
+                "name": "Meter per second",
+                "symbol": "m/s",
+                "formula": "* 1"
+            },
+            {
+                "name": "Kilometer per hour",
+                "symbol": "km/h",
+                "formula": "* 3.6"
+            },
+            {
+                "name": "Mile per hour",
+                "symbol": "mph",
+                "formula": "* 2.23694"
+            },
+            {
+                "name": "Feet per second",
+                "symbol": "ft/s",
+                "formula": "* 3.28084"
+            },
+            {
+                "name": "Kilometer per second",
+                "symbol": "km/s",
+                "formula": "* 0.001"
+            },
+            {
+                "name": "Knot",
+                "symbol": "kn",
+                "formula": "* 1.943844"
+            }
+        ]
     }
 ]

@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef } from 'react';
 import Icon from 'react-native-vector-icons/FontAwesome5';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import ConvertScreen from './ConvertScreen';
@@ -10,13 +10,14 @@ import conversion from '../utils/conversion.json';
 import en from '../locales/en.json';
 import fr from '../locales/fr.json';
 import es from '../locales/es.json';
+import it from '../locales/it.json';
+import fa from '../locales/fa.json';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { initReactI18next, useTranslation } from 'react-i18next';
 import { NavigationContainer } from '@react-navigation/native';
 import { useTheme, useThemeMode } from '@rneui/themed';
 import { Alert } from 'react-native';
 import { Button } from '@rneui/base';
-import { version } from '../../package.json';
 
 i18n
   .use(initReactI18next)
@@ -24,7 +25,9 @@ i18n
     resources: {
       en,
       fr,
-      es
+      es,
+      it,
+      fa
     },
     fallbackLng: 'en',
     compatibilityJSON: 'v3'
@@ -38,7 +41,6 @@ const RootNavigation = ({ }) => {
   const { t } = useTranslation();
   const { theme } = useTheme();
   const { mode, setMode } = useThemeMode();
-  const [usedConversions, setUsedConversions] = useState(conversion);
 
   const isDarkMode = mode === 'dark';
 
@@ -67,42 +69,6 @@ const RootNavigation = ({ }) => {
     }
   }
 
-  const isNewVersion = async () => {
-    const currentVersion = await AsyncStorage.getItem('unitstool_version');
-    const isNew = currentVersion === null || currentVersion < version;
-    if (isNew)
-      await AsyncStorage.setItem('unitstool_version', version);
-    return isNew;
-  }
-
-  const initData = async () => {
-    try {
-      // Force to use the conversion file of the last version after an update
-      if (await isNewVersion()) {
-        storeConversionData(JSON.stringify(conversion));
-      } else {
-        const value = await AsyncStorage.getItem('unitstool_conversionDataJson');
-        if(value === null) {
-          storeConversionData(JSON.stringify(conversion));
-        } else {
-          storeConversionData(value);
-        }
-      }
-    } catch(e) {
-      storeConversionData(JSON.stringify(conversion));
-    }
-  }
-
-  const storeConversionData = async (value) => {
-    try {
-      const jsonStrValue = value;
-      await AsyncStorage.setItem('unitstool_conversionDataJson', jsonStrValue);
-      setUsedConversions(JSON.parse(jsonStrValue));
-    } catch (e) {
-      console.error('Unable to save the conversion data');
-    }
-  }
-
   const displayCurrencyInfo = () => {
     Alert.alert(
       t('currencyInfoTitle'),
@@ -116,7 +82,6 @@ const RootNavigation = ({ }) => {
   useEffect(() => {
     if (!isInitialized.current) {
       initLanguage();
-      initData();
       initThemeMode();
     }
 
@@ -139,10 +104,10 @@ const RootNavigation = ({ }) => {
             )
           }}
         >
-          {props => <HomeScreen {...props} conversionsData={usedConversions} saveData={storeConversionData} />}
+          {props => <HomeScreen {...props} conversionsData={conversion} />}
         </Stack.Screen>
         {
-          usedConversions.map( (conv, index) => {
+          conversion.map( (conv, index) => {
           return <Stack.Screen
                     key={index}
                     name={conv.category}

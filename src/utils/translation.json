@@ -13,5 +13,15 @@
         "iso": "es",
         "name": "Español",
         "emoji": "🇪🇸"
+    }, 
+    {
+        "iso": "it",
+        "name": "Italiano", 
+        "emoji": "🇮🇹"
+    },
+    {
+        "iso": "fa",
+        "name": "فارسی",
+        "emoji": "🇮🇷"
     }
 ]

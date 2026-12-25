@@ -11,6 +11,8 @@
         "currencyInfoTitle": "Información",
         "currencyInfoMessage": "Los datos provienen del Banco Central Europeo y se actualizan una vez al día, excepto el fin de semana.\n\nNecesitas internet para obtener los datos.",
         "failToFetchCurrency": "Error al obtener las tasas del BCE.\nComprueba tu conexión a Internet",
+        "Contributors": "Colaboradores",
+        "thanks-to": "Agradecimientos",
 
         "Distance": "Distancia",
         "Weight": "Peso",
@@ -20,6 +22,7 @@
         "Volume": "Volumen",
         "Chemistry": "Química",
         "Currency": "Divisa",
+        "Speed": "Velocidad",
 
         "Millimeter": "Milímetro",
         "Centimeter": "Centímetro",
@@ -50,6 +53,8 @@
         "Cup (Imperial)": "Taza (Imperial)",
         "US fl oz": "US fl oz",
         "US Gallon": "US Galón",
+        "US Pint": "US Pinta",
+        "US Quart": "US Cuarto",
 
         "Square centimeter": "Centímetro cuadrado",
         "Square meter": "Metro cuadrado",
@@ -74,6 +79,13 @@
         "Swiss franc": "Franco Suizo",
         "Mexican peso": "Peso Mexicano",
         "Australian dollar": "Dólar Australiano",
-        "Indian rupee": "Rupia India"
+        "Indian rupee": "Rupia India",
+
+        "Meter per second": "Metro por segundo",
+        "Kilometer per hour": "Kilómetro por hora",
+        "Mile per hour": "Milla por hora",
+        "Feet per second": "Pie por segundo",
+        "Kilometer per second": "Kilómetro por segundo",
+        "Knot": "Nudo"
     }
 }
