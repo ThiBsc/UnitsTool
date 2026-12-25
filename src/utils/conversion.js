@@ -17,11 +17,16 @@ export const convert = (category, unitNameSrc, unitNameDest, value, roundToTwo =
         sumValue += convert(category, unitSrc.units[1], unitNameDest, secondPart, false);
         newValue = sumValue;
     } else if (unitDest.compositeUnits === true) {
-        // Can't manage more than 2 composite units for now
-        const firstPart = convert(category, unitNameSrc, unitDest.units[0], value, false);
-        let secondPart = convert(category, unitDest.units[0], unitDest.units[1], firstPart % 1, false);
-        // Clean
-        newValue = [Math.floor(firstPart), twoDecimals(secondPart)];
+        let remainingValue = convert(category, unitNameSrc, unitDest.units[0], value, false);
+        newValue = unitDest.units.map((unitName, index) => {
+            if (index === unitDest.units.length - 1) {
+                return twoDecimals(remainingValue);
+            }
+
+            const wholeValue = Math.floor(remainingValue);
+            remainingValue = convert(category, unitName, unitDest.units[index + 1], remainingValue - wholeValue, false);
+            return wholeValue;
+        });
     } else {
         // If the source unity is not the reference, convert it to simplify
         if (!srcIsReference){

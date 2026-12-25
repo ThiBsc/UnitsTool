@@ -157,6 +157,26 @@
                 "isFraction": true
             },
             {
+                "name": "Tablespoon",
+                "symbol": "tbsp",
+                "formula": "* 67.628",
+                "isFraction": true
+            },
+            {
+                "name": "Teaspoon",
+                "symbol": "tsp",
+                "formula": "* 202.884",
+                "isFraction": true
+            },
+            {
+                "name": "Cooking measure (US)",
+                "compositeUnits": true,
+                "displayOnly": true,
+                "units": ["Cup (US)", "Tablespoon", "Teaspoon"],
+                "symbols": ["cups", "tbsp", "tsp"],
+                "symbolSeparator": " "
+            },
+            {
                 "name": "US fl oz",
                 "symbol": "oz",
                 "formula": "* 33.814"

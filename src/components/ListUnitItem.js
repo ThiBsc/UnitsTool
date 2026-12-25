@@ -30,9 +30,11 @@ const ListUnitItem = ({ unit, value, isReferenceUnit, setRefUnit }) => {
         </ListItem.Subtitle>
       </ListItem.Content>
 
-      <Button size='md' type='clear' color={'white'} disabled={isReferenceUnit} onPress={() => setRefUnit(unit)}>
-        <Icon name="star" solid={isReferenceUnit} size={24} color={isReferenceUnit ? 'orange' : 'gainsboro'}/>
-      </Button>
+      {!unit.displayOnly && (
+        <Button size='md' type='clear' color={'white'} disabled={isReferenceUnit} onPress={() => setRefUnit(unit)}>
+          <Icon name="star" solid={isReferenceUnit} size={24} color={isReferenceUnit ? 'orange' : 'gainsboro'}/>
+        </Button>
+      )}
     </ListItem>
   );
 }
