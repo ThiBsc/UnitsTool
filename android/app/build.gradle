@@ -84,7 +84,7 @@ android {
         applicationId "com.unitstool"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
-        versionCode 100010
+        versionCode 100020
         versionName "1.0.19"
     }
     signingConfigs {
