@@ -49,17 +49,12 @@ const ConvertScreen = ({ navigation, conversionData }) => {
         if (fraction.match(/^(\d+|\d\/\d)$/))
           unityValue = fraction;
       } else if (item.compositeUnits) {
-        let buildedValue = '';
-        if (isReferenceUnit) {
-          unityValue.toString().split(/,|\./).forEach((val, idx) => {
-            buildedValue += `${val}${item.symbols[idx]}`;
-          });
-        } else {
-          unityValue.forEach((val, idx) => {
-            buildedValue += `${val}${item.symbols[idx]}`;
-          });
-        }
-        unityValue = buildedValue
+        const compositeValues = isReferenceUnit
+          ? unityValue.toString().split(/,|\./)
+          : unityValue;
+        unityValue = compositeValues
+          .map((val, idx) => `${val}${item.symbolSeparator ?? ''}${item.symbols[idx]}`)
+          .join(item.symbolSeparator ?? '');
       } else {
         unityValue = unityValue.toLocaleString();
       }
@@ -116,7 +111,7 @@ const ConvertScreen = ({ navigation, conversionData }) => {
       if (value !== null && value.length > 0) {
         const savedUnit = JSON.parse(value);
         // check if favourite init exist in conversionData
-        const exist = conversionData.units.some(unit => unit.name == savedUnit.name);
+        const exist = conversionData.units.some(unit => unit.name == savedUnit.name && !unit.displayOnly);
         setRefUnit(exist ? savedUnit : defaultUnit);
       }
     } catch(e) {

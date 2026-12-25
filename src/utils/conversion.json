@@ -85,6 +85,11 @@
                 "name": "Pounds",
                 "symbol": "lbs",
                 "formula": "/ 454"
+            },
+            {
+                "name": "Ounces",
+                "symbol": "oz",
+                "formula": "/ 28.35"
             }
         ]
     },
@@ -134,10 +139,42 @@
                 "formula": "* 1"
             },
             {
-                "name": "Cup",
-                "symbol": "🥣",
+                "name": "Cup (US)",
+                "symbol": "🥣🇺🇸",
                 "formula": "* 4.227",
                 "isFraction": true
+            },
+            {
+                "name": "Cup (Metric)",
+                "symbol": "🥣📏",
+                "formula": "* 4",
+                "isFraction": true
+            },
+            {
+                "name": "Cup (Imperial)",
+                "symbol": "🥣👑",
+                "formula": "* 3.52",
+                "isFraction": true
+            },
+            {
+                "name": "Tablespoon",
+                "symbol": "tbsp",
+                "formula": "* 67.628",
+                "isFraction": true
+            },
+            {
+                "name": "Teaspoon",
+                "symbol": "tsp",
+                "formula": "* 202.884",
+                "isFraction": true
+            },
+            {
+                "name": "Cooking measure (US)",
+                "compositeUnits": true,
+                "displayOnly": true,
+                "units": ["Cup (US)", "Tablespoon", "Teaspoon"],
+                "symbols": ["cups", "tbsp", "tsp"],
+                "symbolSeparator": " "
             },
             {
                 "name": "US fl oz",
